@@ -20,6 +20,7 @@
             <li>
                 <strong>{{ tarefa.titulo }}</strong> - {{ tarefa.descricao }} - {{ tarefa.status }}
                 <a href="/toggle/{{ tarefa.id }}">Alterar status</a>
+                <a href="/edit/{{ tarefa.id }}">Editar</a>
                 <a href="/delete/{{ tarefa.id }}">Excluir</a>
             </li>
         {% else %}

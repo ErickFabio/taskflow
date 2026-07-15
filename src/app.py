@@ -47,5 +47,17 @@ def toggle_status(id):
     db.session.commit()
     return redirect("/")
 
+@app.route("/edit/<int:id>", methods=["GET", "POST"])
+def edit_task(id):
+    tarefa = Task.query.get_or_404(id)
+
+    if request.method == "POST":
+        tarefa.titulo = request.form.get("titulo")
+        tarefa.descricao = request.form.get("descricao")
+        db.session.commit()
+        return redirect("/")
+
+    return render_template("edit.html", tarefa=tarefa)
+
 if __name__ == "__main__":
     app.run(debug=True)
