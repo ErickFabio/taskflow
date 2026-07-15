@@ -19,6 +19,7 @@
         {% for tarefa in tarefas %}
             <li>
                 <strong>{{ tarefa.titulo }}</strong> - {{ tarefa.descricao }} - {{ tarefa.status }}
+                <a href="/delete/{{ tarefa.id }}">Excluir</a>
             </li>
         {% else %}
             <li>Nenhuma tarefa cadastrada.</li>

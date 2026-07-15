@@ -28,5 +28,12 @@ def add_task():
 
     return redirect("/")
 
+@app.route("/delete/<int:id>")
+def delete_task(id):
+    tarefa = Task.query.get_or_404(id)
+    db.session.delete(tarefa)
+    db.session.commit()
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(debug=True)
