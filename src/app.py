@@ -35,5 +35,17 @@ def delete_task(id):
     db.session.commit()
     return redirect("/")
 
+@app.route("/toggle/<int:id>")
+def toggle_status(id):
+    tarefa = Task.query.get_or_404(id)
+
+    if tarefa.status == "pendente":
+        tarefa.status = "concluida"
+    else:
+        tarefa.status = "pendente"
+
+    db.session.commit()
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(debug=True)
