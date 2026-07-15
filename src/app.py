@@ -1,5 +1,5 @@
-from flask import Flask
-from models import db
+from flask import Flask, render_template, request, redirect
+from models import db, Task
 
 app = Flask(__name__)
 
@@ -13,7 +13,20 @@ with app.app_context():
 
 @app.route("/")
 def home():
-    return "<h1>TaskFlow rodando com banco de dados!</h1>"
+    tarefas = Task.query.all()
+    return render_template("index.html", tarefas=tarefas)
+
+@app.route("/add", methods=["POST"])
+def add_task():
+    titulo = request.form.get("titulo")
+    descricao = request.form.get("descricao")
+
+    if titulo:
+        nova_tarefa = Task(titulo=titulo, descricao=descricao)
+        db.session.add(nova_tarefa)
+        db.session.commit()
+
+    return redirect("/")
 
 if __name__ == "__main__":
     app.run(debug=True)
