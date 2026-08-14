@@ -129,3 +129,27 @@ O desenvolvimento foi registrado com commits descritivos, permitindo acompanhar 
 
 
 Projeto desenvolvido por Erick Fábio para fins acadêmicos na disciplina de Engenharia de Software.
+
+## Mudança de escopo
+
+Durante o desenvolvimento do TaskFlow, foi identificada uma nova necessidade de negócio da startup de logística utilizada como contexto do projeto. Com o aumento da quantidade de tarefas, tornou-se necessário diferenciar as atividades mais urgentes das tarefas comuns, principalmente para facilitar a priorização das demandas operacionais.
+
+Para atender a essa necessidade, o escopo do sistema foi ampliado com a inclusão do campo `prioridade` na entidade `Task`. Esse campo aceita os valores `Baixa`, `Média` e `Alta`. Quando o usuário não informa uma prioridade, o sistema utiliza `Média` como valor padrão.
+
+A alteração foi aplicada nos seguintes pontos:
+
+- modelo `Task`, com a inclusão do campo `prioridade`;
+- formulário de cadastro;
+- formulário de edição;
+- listagem das tarefas;
+- validação dos valores permitidos.
+
+A regra implementada impede valores diferentes de `Baixa`, `Média` ou `Alta`. Caso um valor inválido ou nenhum valor seja enviado, a aplicação utiliza `Média`.
+
+Essa mudança foi registrada na Issue `#10 - Mudança de escopo`, adicionada ao projeto `TaskFlow Kanban` e implementada pelo commit:
+
+```text
+feat: adiciona prioridade às tarefas
+```
+
+A alteração demonstra como uma necessidade real do negócio pode provocar uma mudança no escopo técnico e como o GitHub permite rastrear a relação entre requisito, Issue, card, código e commit.
