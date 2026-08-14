@@ -8,8 +8,38 @@
     <h1>Editar tarefa</h1>
 
     <form method="POST">
-        <input type="text" name="titulo" value="{{ tarefa.titulo }}" required>
-        <input type="text" name="descricao" value="{{ tarefa.descricao }}">
+        <input
+            type="text"
+            name="titulo"
+            value="{{ tarefa.titulo }}"
+            required
+        >
+
+        <input
+            type="text"
+            name="descricao"
+            value="{{ tarefa.descricao or '' }}"
+        >
+
+        <label for="prioridade">Prioridade:</label>
+
+        <select name="prioridade" id="prioridade">
+            <option value="Baixa"
+                {% if tarefa.prioridade == "Baixa" %}selected{% endif %}>
+                Baixa
+            </option>
+
+            <option value="Média"
+                {% if tarefa.prioridade == "Média" or not tarefa.prioridade %}selected{% endif %}>
+                Média
+            </option>
+
+            <option value="Alta"
+                {% if tarefa.prioridade == "Alta" %}selected{% endif %}>
+                Alta
+            </option>
+        </select>
+
         <button type="submit">Salvar</button>
     </form>
 
